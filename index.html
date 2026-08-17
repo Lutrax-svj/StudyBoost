@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>StudyBoost</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #eef1ff;
+    color: #172033;
+}
+
+.app {
+    max-width: 520px;
+    margin: auto;
+    min-height: 100vh;
+    background: white;
+}
+
+header {
+    background: #5967f2;
+    color: white;
+    padding: 28px 22px;
+    border-radius: 0 0 25px 25px;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 32px;
+}
+
+header p {
+    margin: 8px 0 0;
+}
+
+main {
+    padding: 20px;
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+button {
+    width: 100%;
+    padding: 17px;
+    margin: 7px 0;
+    border: none;
+    border-radius: 16px;
+    background: #5967f2;
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+}
+
+button.secondary {
+    background: #edf0ff;
+    color: #4350c7;
+}
+
+.card {
+    background: #f5f6ff;
+    padding: 18px;
+    border-radius: 20px;
+    margin: 15px 0;
+}
+
+.level {
+    background: #f5f6ff;
+    padding: 18px;
+    border-radius: 18px;
+    margin: 10px 0;
+}
+
+.video {
+    background: #f5f6ff;
+    padding: 12px;
+    border-radius: 18px;
+    margin: 15px 0;
+}
+
+.thumbnail {
+    height: 130px;
+    border-radius: 14px;
+    background: #dfe3ff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 50px;
+}
+
+.video h3 {
+    margin-bottom: 5px;
+}
+
+.info {
+    color: #687084;
+    font-size: 14px;
+}
+
+.badge {
+    display: inline-block;
+    padding: 7px 11px;
+    border-radius: 20px;
+    background: #e1e5ff;
+    color: #4350c7;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.timer {
+    text-align: center;
+    font-size: 60px;
+    font-weight: bold;
+    margin: 30px 0;
+}
+
+.question {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.answer {
+    background: #f0f1f5;
+    color: #172033;
+    text-align: left;
+}
+
+.correct {
+    background: #d8f6e3 !important;
+    color: #17683b !important;
+}
+
+.wrong {
+    background: #ffe0e0 !important;
+    color: #a22a2a !important;
+}
+
+input, select {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #d5d8e5;
+    border-radius: 13px;
+    font-size: 16px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<header>
+
+<h1>🎓 StudyBoost</h1>
+
+<p>Révise mieux, progresse plus vite !</p>
+
+</header>
+
+<main>
+
+
+<!-- ACCUEIL -->
+
+<section id="home" class="page active">
+
+<h2>Bienvenue 👋</h2>
+
+<div class="card">
+
+<span class="badge">✨ STUDYBOOST IA</span>
+
+<h3>📸 Transforme ton cours en quiz</h3>
+
+<p>
+Prends une photo de ta leçon et StudyBoost pourra créer un quiz adapté.
+</p>
+
+<button onclick="showPage('photo')">
+📸 Photographier ma leçon
+</button>
+
+</div>
+
+
+<button onclick="showPage('levels')">
+📚 Mes matières
+</button>
+
+<button class="secondary" onclick="showPage('quiz')">
+📝 Quiz
+</button>
+
+<button class="secondary" onclick="showPage('timer')">
+⏱️ Minuteur
+</button>
+
+</section>
+
+
+
+<!-- NIVEAU -->
+
+<section id="levels" class="page">
+
+<h2>📚 Choisis ta classe</h2>
+
+<div class="card">
+
+<p>Quelle est ta classe ?</p>
+
+<select id="level">
+
+<option>6e</option>
+<option>5e</option>
+<option>4e</option>
+<option>3e</option>
+<option>Seconde</option>
+<option>Première</option>
+<option>Terminale</option>
+
+</select>
+
+</div>
+
+<h3>Choisis une matière</h3>
+
+<button class="secondary" onclick="openVideos('Mathématiques')">
+➗ Mathématiques
+</button>
+
+<button class="secondary" onclick="openVideos('Français')">
+📖 Français
+</button>
+
+<button class="secondary" onclick="openVideos('Anglais')">
+🇬🇧 Anglais
+</button>
+
+<button class="secondary" onclick="openVideos('Histoire')">
+🏛️ Histoire
+</button>
+
+<button class="secondary" onclick="openVideos('Sciences')">
+🔬 Sciences
+</button>
+
+<button class="secondary" onclick="showPage('home')">
+← Accueil
+</button>
+
+</section>
+
+
+
+<!-- VIDEOS -->
+
+<section id="videos" class="page">
+
+<h2 id="subjectTitle">🎥 Vidéos</h2>
+
+<p id="levelText"></p>
+
+<div id="videoList"></div>
+
+<button onclick="showPage('create')">
+➕ Créer une vidéo
+</button>
+
+<button class="secondary" onclick="showPage('levels')">
+← Retour
+</button>
+
+</section>
+
+
+
+<!-- CREER VIDEO -->
+
+<section id="create" class="page">
+
+<h2>🎥 Créer une vidéo</h2>
+
+<div class="card">
+
+<p>Classe</p>
+
+<select id="createLevel">
+
+<option>6e</option>
+<option>5e</option>
+<option>4e</option>
+<option>3e</option>
+<option>Seconde</option>
+<option>Première</option>
+<option>Terminale</option>
+
+</select>
+
+<br><br>
+
+<p>Matière</p>
+
+<select id="createSubject">
+
+<option>Mathématiques</option>
+<option>Français</option>
+<option>Anglais</option>
+<option>Histoire</option>
+<option>Sciences</option>
+
+</select>
+
+<br><br>
+
+<p>Titre de ta vidéo</p>
+
+<input id="videoName"
+placeholder="Ex : La Révolution française">
+
+<button onclick="publishVideo()">
+🚀 Publier
+</button>
+
+</div>
+
+<button class="secondary" onclick="showPage('videos')">
+← Retour
+</button>
+
+</section>
+
+
+
+<!-- PHOTO -->
+
+<section id="photo" class="page">
+
+<h2>📸 Ta leçon</h2>
+
+<div class="card">
+
+<input
+type="file"
+id="lessonPhoto"
+accept="image/*"
+capture="environment"
+>
+
+<button onclick="choosePhoto()">
+📷 Prendre une photo
+</button>
+
+<img
+id="preview"
+style="width:100%;display:none;border-radius:15px;"
+>
+
+<button
+id="analyzeButton"
+style="display:none"
+onclick="analyzeLesson()">
+
+✨ Analyser ma leçon
+
+</button>
+
+</div>
+
+<button class="secondary" onclick="showPage('home')">
+← Accueil
+</button>
+
+</section>
+
+
+
+<!-- ANALYSE -->
+
+<section id="analysis" class="page">
+
+<h2>🧠 StudyBoost IA</h2>
+
+<div class="card" id="analysisText">
+
+Analyse de ta leçon...
+
+</div>
+
+</section>
+
+
+
+<!-- QUIZ -->
+
+<section id="quiz" class="page">
+
+<h2>📝 Quiz</h2>
+
+<div class="card">
+
+<span class="badge" id="questionNumber"></span>
+
+<p class="question" id="question"></p>
+
+<div id="answers"></div>
+
+</div>
+
+<h3 id="score"></h3>
+
+<button class="secondary" onclick="showPage('home')">
+← Accueil
+</button>
+
+</section>
+
+
+
+<!-- MINUTEUR -->
+
+<section id="timer" class="page">
+
+<h2>⏱️ Session de révision</h2>
+
+<div class="card">
+
+<div class="timer" id="time">
+25:00
+</div>
+
+<button onclick="startTimer()">
+▶️ Démarrer
+</button>
+
+<button class="secondary" onclick="pauseTimer()">
+⏸️ Pause
+</button>
+
+<button class="secondary" onclick="resetTimer()">
+🔄 Recommencer
+</button>
+
+</div>
+
+<button class="secondary" onclick="showPage('home')">
+← Accueil
+</button>
+
+</section>
+
+
+</main>
+
+</div>
+
+
+<script>
+
+
+/* NAVIGATION */
+
+function showPage(page) {
+
+    document
+    .querySelector
